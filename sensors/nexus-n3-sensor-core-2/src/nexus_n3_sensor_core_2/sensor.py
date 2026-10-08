@@ -220,11 +220,15 @@ class Core2Sensor(SensorBase):
             self._control_point_response = None
             self._control_point_response_event.clear()
 
-            await self._adapter.write(
+            written = await self._adapter.write(
                 self.transport_client,
                 control_point_uuid,
                 command,
+                best_effort=True,
             )
+            if written is False:
+                self.logger.warning("Discarding external HR after unsuccessful CORE 2 write")
+                return False
 
             completed = await asyncio.to_thread(
                 self._control_point_response_event.wait,
