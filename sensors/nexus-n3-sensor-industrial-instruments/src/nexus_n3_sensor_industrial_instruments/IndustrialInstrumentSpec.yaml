@@ -1,0 +1,29 @@
+sensor:
+  name: Nexus N3 Industrial Instruments
+  type: industrial-instruments
+  adapter: MODBUS_TCP
+
+capabilities: []
+events: [on_data, on_error]
+
+attributes:
+  MEASUREMENT_TYPE:
+    default: temperature
+    supported: [temperature, power, pressure, flow]
+  SAMPLING_RATE:
+    default: 1
+    unit: Hz
+
+data_streams:
+  temperature:
+    sample_type: TemperatureSample
+    timestamp_source: host_observation
+  power:
+    sample_type: PowerSample
+    timestamp_source: host_observation
+  pressure:
+    sample_type: PressureSample
+    timestamp_source: host_observation
+  flow:
+    sample_type: FlowSample
+    timestamp_source: host_observation

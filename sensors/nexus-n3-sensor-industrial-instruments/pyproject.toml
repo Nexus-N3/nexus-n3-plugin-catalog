@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-n3-sensor-industrial-instruments"
+version = "0.1.0"
+description = "Polling sensor plugin for four Nexus N3 industrial measurements"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["nexus-n3-plugin-sdk>=0.1.0"]
+
+[project.entry-points."nexus_n3.sensors"]
+industrial-instruments = "nexus_n3_sensor_industrial_instruments.sensor:IndustrialInstrumentSensor"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nexus_n3_sensor_industrial_instruments = ["*.yaml", "plugin.json"]

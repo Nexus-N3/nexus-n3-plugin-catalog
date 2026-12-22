@@ -1,0 +1,13 @@
+{
+  "plugin_id": "industrial-instruments",
+  "plugin_type": "sensor",
+  "display_name": "Nexus N3 Industrial Instruments",
+  "version": "0.1.0",
+  "package_name": "nexus-n3-sensor-industrial-instruments",
+  "python_package": "nexus_n3_sensor_industrial_instruments",
+  "entry_point": "nexus_n3_sensor_industrial_instruments.sensor:IndustrialInstrumentSensor",
+  "spec_path": "nexus_n3_sensor_industrial_instruments/IndustrialInstrumentSpec.yaml",
+  "sdk_version": "0.1.0",
+  "min_nexus_n3_core_version": "0.1.12",
+  "supports_consumed_input": false
+}
